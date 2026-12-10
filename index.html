@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b24">
+  <meta name="description" content="A hand-painted, replayable memory mystery. Explore Rainharbor, collect the truth, and decide what a city should remember.">
+  <title>The City That Forgets You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="The City That Forgets You home"><span class="wordmark-icon">✳</span><span>THE CITY <i>THAT FORGETS YOU</i></span></a>
+      <div class="top-meta"><span class="tiny-orb"></span> A MEMORY MYSTERY <span class="meta-slash">/</span> CHAPTER 01</div>
+      <button class="icon-button" id="sound-toggle" type="button" aria-label="Turn sound on" title="Sound on or off">♫</button>
+    </header>
+
+    <main class="game-layout">
+      <section class="game-stage" aria-label="Game view">
+        <div class="stage-topline"><span id="place-label">RAINHARBOR</span><span id="time-label">DAY 01 <i>·</i> AFTER THE RAIN</span></div>
+        <div class="canvas-wrap">
+          <canvas id="game" width="960" height="600" aria-label="The City That Forgets You game world. Move with WASD or arrow keys and press E to interact."></canvas>
+          <div class="canvas-shade"></div>
+          <div class="interaction-hint" id="interaction-hint" aria-live="polite"></div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+          <section class="screen title-screen" id="title-screen" aria-label="Game title screen">
+            <div class="title-mark">✳</div>
+            <p class="kicker">AN ALMOST TRUE STORY</p>
+            <h1>The City<br><em>That Forgets You</em></h1>
+            <p class="title-copy">Every dawn, Rainharbor forgets someone.<br>Today, it forgot you.</p>
+            <div class="title-actions"><button class="primary-button" id="new-game">Begin the story <span>↗</span></button><button class="secondary-button" id="continue-game" hidden>Continue</button></div>
+            <div class="title-foot">A QUIET ADVENTURE ABOUT WHAT WE KEEP <span>·</span> SAVE ANYTIME</div>
+          </section>
+          <section class="screen ending-screen" id="ending-screen" hidden>
+            <p class="kicker" id="ending-kicker">THE CITY REMEMBERS</p>
+            <h2 id="ending-title">A name in the rain</h2>
+            <p class="ending-copy" id="ending-copy"></p>
+            <div class="ending-stats" id="ending-stats"></div>
+            <button class="primary-button" id="replay-game">Begin again <span>↗</span></button>
+          </section>
+          <div class="dialogue-panel" id="dialogue-panel" hidden aria-live="polite">
+            <div class="dialogue-person"><div class="portrait" id="portrait">I</div><div><span class="kicker" id="speaker-role">THE TOWN</span><h2 id="speaker-name">Ione</h2></div><button class="icon-button close-dialogue" id="close-dialogue" aria-label="Close dialogue">×</button></div>
+            <p class="dialogue-text" id="dialogue-text"></p>
+            <div class="dialogue-actions" id="dialogue-actions"><button class="dialogue-next" id="dialogue-next">Listen <span>↵</span></button></div>
+          </div>
+          <div class="pause-screen screen" id="pause-screen" hidden>
+            <p class="kicker">TAKE A BREATH</p><h2>Paused</h2><button class="primary-button" id="resume-game">Back to Rainharbor</button><button class="secondary-button" id="save-exit">Save &amp; title screen</button>
+          </div>
+        </div>
+        <div class="stage-controls"><span><kbd>W A S D</kbd> WALK <span class="control-alt">OR</span> <kbd>↑ ← ↓ →</kbd></span><span><kbd>E</kbd> TALK / PICK UP</span><span><kbd>J</kbd> MEMORY LEDGER</span><span><kbd>ESC</kbd> PAUSE</span></div>
+      </section>
+
+      <aside class="side-panel" aria-label="Story progress">
+        <div class="panel-heading"><span class="kicker">FIELD NOTES</span><span class="save-indicator"><i></i> AUTOSAVED</span></div>
+        <h2>The missing<br><em>day</em></h2>
+        <p class="mission-copy" id="mission-copy">Find three pieces of the day the city erased.</p>
+        <div class="progress-meter"><div class="meter-head"><span>MEMORIES FOUND</span><b id="memory-count">0 / 3</b></div><div class="meter-track"><i id="memory-fill"></i></div></div>
+        <div class="evidence-list" id="evidence-list"></div>
+        <div class="panel-divider"></div>
+        <div class="people-heading"><span>WHO STILL REMEMBERS?</span><button class="link-button" id="open-ledger">Open ledger <kbd>J</kbd></button></div>
+        <div class="people-list" id="people-list"></div>
+        <div class="anchor-status"><span class="anchor-icon">✳</span><span><b id="anchor-count">0 memories anchored</b><small>Use an echo to protect someone's memory before the next dawn.</small></span></div>
+        <div class="district-strip"><span class="kicker">DISTRICTS</span><div id="district-name">OLD SQUARE</div><p>Walk the crossing roads to find the places Rainharbor has tried to forget.</p></div>
+      </aside>
+    </main>
+    <footer class="site-footer"><span>NO DOWNLOADS NEEDED <b>·</b> PLAYS IN YOUR BROWSER</span><span>MADE OF LIGHT, RAIN &amp; MEMORY</span></footer>
+  </div>
+
+  <dialog class="ledger" id="ledger-dialog">
+    <div class="ledger-head"><div><span class="kicker">A RECORD THAT CAN CHANGE</span><h2>Memory ledger</h2></div><button class="icon-button" id="close-ledger" aria-label="Close memory ledger">×</button></div>
+    <div class="ledger-tabs" role="tablist"><button class="ledger-tab selected" id="tab-evidence" role="tab" aria-selected="true">Evidence <span id="ledger-evidence-count">0</span></button><button class="ledger-tab" id="tab-people" role="tab" aria-selected="false">People <span>5</span></button></div>
+    <div class="ledger-content" id="ledger-content"></div>
+    <div class="ledger-foot"><span>Memories you anchor survive the next dawn.</span><span><kbd>J</kbd> CLOSE</span></div>
+  </dialog>
+  <div class="sr-only" id="screen-reader-status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
+
